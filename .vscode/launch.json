@@ -1,0 +1,28 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug SurvivorDemo",
+            "type": "cppdbg",
+            "request": "launch",
+            // exe 输出到 build/bin/
+            "program": "${workspaceFolder}/build/bin/SurvivorDemo.exe",
+            "args": [],
+            "stopAtEntry": false,
+            // cwd 设为 exe 所在目录，这样才能找到 assets/ 和 DLL
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            // false = 在 VSCode 内部终端输出；true = 弹出独立终端窗口
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/TDM-GCC-64/bin/gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}

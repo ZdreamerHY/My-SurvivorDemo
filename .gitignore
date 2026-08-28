@@ -1,0 +1,22 @@
+# Build
+build/
+out/
+cmake-build-*/
+
+# Executables
+*.exe
+*.dll
+*.pdb
+*.ilk
+
+# IDE
+.vscode/*.log
+.vscode/settings.json
+# 保留 c_cpp_properties.json 和 launch.json
+
+# OS
+Thumbs.db
+.DS_Store
+
+# vcpkg installed files (在 vcpkg 目录管理)
+installed/

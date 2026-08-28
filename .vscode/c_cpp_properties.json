@@ -1,0 +1,25 @@
+{
+    "configurations": [
+        {
+            "name": "Win32-MinGW",
+            "includePath": [
+                "${workspaceFolder}/src",
+                // vcpkg 安装的 SFML 3.0.2 头文件
+                "D:/vcpkg/installed/x64-mingw-dynamic/include"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "compilerPath": "C:/TDM-GCC-64/bin/g++.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-x64",
+            // CMake Tools Configure 成功后会自动补充精确的 includePath
+            // 这个 configurationProvider 是关键——不要删掉
+            "configurationProvider": "ms-vscode.cmake-tools"
+        }
+    ],
+    "version": 4
+}
