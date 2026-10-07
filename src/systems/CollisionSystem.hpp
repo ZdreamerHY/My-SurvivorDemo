@@ -8,8 +8,17 @@
 
 class CollisionSystem
 {
+public:
+    enum class Mode { Naive, LegacyGrid, Grid };
+    struct Stats { std::uint64_t candidates = 0, hits = 0; };
+    void setMode(Mode mode) { m_mode = mode; }
+    Mode mode() const { return m_mode; }
+    const Stats& stats() const { return m_stats; }
 
 private:
+    Mode m_mode = Mode::Grid;
+    Stats m_stats;
+    LegacySpatialGrid m_legacyGrid;
     float invincibleDuration=0.8f;                      //无敌帧持续时间
 
     void tickInvincible(entt::registry& reg,float dt);  //算玩家的无敌帧计时器

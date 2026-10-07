@@ -29,6 +29,17 @@ find_package(nlohmann_json CONFIG REQUIRED)
 # ⚠️ 新增 .cpp 文件后需重新 CMake Configure（CMake 不会自动检测新文件）
 file(GLOB_RECURSE SOURCES "src/*.cpp")
 
+set(SIMULATION_SOURCES
+    src/systems/CollisionSystem.cpp src/systems/CombatSystem.cpp
+    src/systems/EnemySpawnSystem.cpp src/systems/EnemyAISystem.cpp
+    src/systems/MovementSystem.cpp src/systems/LifeTimeSystem.cpp)
+foreach(source IN LISTS SIMULATION_SOURCES)
+    list(REMOVE_ITEM SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/${source}")
+endforeach()
+add_library(SurvivorSimulation STATIC ${SIMULATION_SOURCES})
+target_include_directories(SurvivorSimulation PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(SurvivorSimulation PUBLIC SFML::Graphics SFML::Audio EnTT::EnTT)
+
 add_executable(SurvivorDemo ${SOURCES})
 
 # Windows 下隐藏控制台黑窗口（正式游戏不需要终端）
@@ -50,6 +61,7 @@ target_include_directories(SurvivorDemo PRIVATE
 # 链接第三方库
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 target_link_libraries(SurvivorDemo PRIVATE
+    SurvivorSimulation
     SFML::Graphics
     SFML::Window
     SFML::System
@@ -59,10 +71,32 @@ target_link_libraries(SurvivorDemo PRIVATE
     ws2_32
 )
 
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(SurvivorTests tests/SimulationTests.cpp)
+    target_link_libraries(SurvivorTests PRIVATE SurvivorSimulation)
+    add_test(NAME simulation_regressions COMMAND SurvivorTests)
+    set_tests_properties(simulation_regressions PROPERTIES
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+    # A manual diagnostic, not a passing-correctness test of the UDP protocol.
+    add_executable(SurvivorNetworkAudit tests/NetworkAudit.cpp src/net/NetworkManager.cpp)
+    target_include_directories(SurvivorNetworkAudit PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(SurvivorNetworkAudit PRIVATE ws2_32)
+endif()
+
+find_package(OpenGL REQUIRED)
+add_executable(SurvivorBenchmark benchmarks/CollisionBenchmark.cpp)
+target_link_libraries(SurvivorBenchmark PRIVATE SurvivorSimulation OpenGL::GL)
+target_compile_definitions(SurvivorBenchmark PRIVATE
+    SURVIVOR_BUILD_TYPE="${CMAKE_BUILD_TYPE}")
+
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # 编译警告（帮助尽早发现错误）
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 if(MINGW OR UNIX)
+    target_compile_options(SurvivorSimulation PRIVATE
+        -Wall -Wextra -Wshadow -Wnon-virtual-dtor -Wold-style-cast
+        -Wcast-align -Wunused -Woverloaded-virtual -Wpedantic)
     target_compile_options(SurvivorDemo PRIVATE
         -Wall -Wextra -Wshadow -Wnon-virtual-dtor
         -Wold-style-cast -Wcast-align -Wunused

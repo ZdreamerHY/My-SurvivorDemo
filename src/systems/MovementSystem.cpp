@@ -14,7 +14,7 @@ void MovementSystem::update(entt::registry& registry,float dt)
 
 
 
-    auto view=registry.view<Velocity,Transform>();
+    auto view=registry.view<Velocity,Transform>(entt::exclude<Dormant>);
     for(auto [entity,vel,pos]:view.each())
     {
         pos.prePosition=pos.position;

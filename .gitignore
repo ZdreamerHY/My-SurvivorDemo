@@ -20,3 +20,7 @@ Thumbs.db
 
 # vcpkg installed files (在 vcpkg 目录管理)
 installed/
+
+# Local acceptance outputs; recorded benchmark evidence in docs/ stays tracked.
+docs/acceptance*.csv
+docs/acceptance*.log

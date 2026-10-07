@@ -11,7 +11,7 @@ UISystem::UISystem()
       T_option(font,"111",24),
       T_levelTitle(font,"111",24)
 {
-    fontLoaded=font.openFromFile("D:/SurvivorDemo/assets/fonts/arial.ttf");
+    fontLoaded=font.openFromFile("assets/fonts/arial.ttf");
     T_health.setFont(font);
     T_health.setPosition({20.0f,20.0f});
     T_health.setFillColor(sf::Color::Green);

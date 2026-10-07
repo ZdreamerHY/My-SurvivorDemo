@@ -1,0 +1,10 @@
+scene,enemies,bullets,mode,pipeline,trials,frames_per_trial,candidates,hits,collision_mean_ms,collision_p95_ms,frame_mean_ms,frame_p95_ms,measured_fps
+uniform,1000,200,naive,offscreen_collision_render,3,60,200000,44,3.26899,3.5552,3.65089,3.9898,273.906
+uniform,1000,200,legacy_grid,offscreen_collision_render,3,60,4302,44,0.151061,0.1735,0.415221,0.5229,2408.36
+uniform,1000,200,radius_grid,offscreen_collision_render,3,60,866,44,0.102661,0.115,0.363176,0.4684,2753.49
+uniform,4000,800,naive,offscreen_collision_render,3,60,3200000,650,58.4821,64.8825,59.605,66.2058,16.7771
+uniform,4000,800,legacy_grid,offscreen_collision_render,3,60,67993,650,1.27634,1.7966,2.24943,3.2225,444.557
+uniform,4000,800,radius_grid,offscreen_collision_render,3,60,13618,650,0.516634,0.6092,1.41278,1.6763,707.825
+clustered,4000,800,naive,offscreen_collision_render,3,60,3200000,103699,61.7503,69.1249,62.8982,70.2503,15.8987
+clustered,4000,800,legacy_grid,offscreen_collision_render,3,60,3200000,103699,47.7234,55.0682,48.9028,56.1246,20.4487
+clustered,4000,800,radius_grid,offscreen_collision_render,3,60,1205900,103699,20.0764,25.3539,21.1959,26.4848,47.179

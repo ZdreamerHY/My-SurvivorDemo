@@ -1,19 +1,10 @@
 #pragma once
-#include <entt/entt.hpp>
 #include <components/Components.hpp>
-#include <SFML/Graphics.hpp>
-#include <systems/PlayerInputSystem.hpp>
 #include <core/AudioManager.hpp>
-
-class CombatSystem
-{
-private:
-    uint32_t m_nextId=20000;
-
-
+#include <utils/EntityPool.hpp>
+class CombatSystem {
 public:
-    void update(entt::registry& reg,float dt,AudioManager& audioManager);
-
-    void fireOpen(entt::registry& reg,Weapon& weapon,sf::Vector2f origin, sf::Vector2f aimTarget);
-
+    void update(entt::registry& reg, float dt, AudioManager& audio, EntityPool& pool);
+    void fireOpen(entt::registry& reg, Weapon& weapon, sf::Vector2f origin,
+                  sf::Vector2f aimTarget, EntityPool& pool);
 };

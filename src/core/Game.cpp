@@ -116,7 +116,7 @@
 
             if(m_state!=playing) return;
             m_input.update(registry,dt,window,m_view,playerEntity);
-            m_enemySpawn.update(registry,dt);
+            m_enemySpawn.update(registry,dt,m_pool);
             m_enemyAI.update(registry,dt);
             m_movement.update(registry,dt);
 
@@ -134,8 +134,8 @@
             }
 
             m_collision.update(registry,dt,m_life,m_audio,m_grid);
-            m_combat.update(registry,dt,m_audio);
-            m_life.update(registry,dt);
+            m_combat.update(registry,dt,m_audio,m_pool);
+            m_life.update(registry,dt,m_pool);
 
             //角色死亡检测
             
@@ -160,7 +160,7 @@
             if(m_net.role()==NetRole::Host)
             {
                 std::vector<EntityState> states;
-                auto netView=registry.view<NetworkId,Transform>();
+                auto netView=registry.view<NetworkId,Transform>(entt::exclude<Dormant>);
                 for( auto [entity,netId,pos]:netView.each())
                 {
                     uint8_t type;
@@ -196,7 +196,7 @@
         window.setView(m_view);                         //世界视图
         window.draw(m_bg);
 
-        registry.view<Transform, Renderable>().each
+        registry.view<Transform, Renderable>(entt::exclude<Dormant>).each
         (
             [&](entt::entity e, Transform& t, Renderable& r) 
             {
@@ -223,7 +223,20 @@
             m_UI.drawLevelUp(window,m_level.choices(),m_level.choiceRect());
         }
 
-        window.display();                               //每一帧结尾必须调用  
+        window.display();                               //每一帧结尾必须调用
+        ++m_frameCount;
+        const float elapsed = m_fpsClock.getElapsedTime().asSeconds();
+        if (elapsed >= 1.f) {
+            const char* mode = m_collision.mode() == CollisionSystem::Mode::Naive ? "naive"
+                             : m_collision.mode() == CollisionSystem::Mode::LegacyGrid ? "legacy" : "grid";
+            window.setTitle(std::string("DEMO | ") + mode + " | FPS "
+                + std::to_string(static_cast<int>(m_frameCount / elapsed))
+                + " | pool reused " + std::to_string(m_pool.stats().reused)
+                + " | idle E/B " + std::to_string(m_pool.idle(PoolKind::Enemy))
+                + "/" + std::to_string(m_pool.idle(PoolKind::Projectile)));
+            m_frameCount = 0;
+            m_fpsClock.restart();
+        }
     }                     
     
 
@@ -306,14 +319,23 @@
     /*游戏重开*/
     void Game::restartGame()
     {
+        m_life.reset();
+        m_pool.reset();
+        m_enemySpawn.reset();
         registry.clear();
         gameTime=0;
         m_collision.setKillNum(0);
         if(m_net.role()!=NetRole::Client)
         {
             playerEntity=createPlayer(1);
+            warmPools();
         }
         m_state=playing;
+    }
+
+    void Game::warmPools() {
+        m_pool.prewarm(PoolKind::Enemy, 128, TextureCache::get("assets/textures/enemy.png"));
+        m_pool.prewarm(PoolKind::Projectile, 256, TextureCache::get("assets/textures/ShockWave2.png"));
     }
 
 
@@ -377,6 +399,11 @@ int main(int argc, char** argv) {
     std::cout << "cwd = " << std::filesystem::current_path() << std::endl;
     try {
         Game game;
+        for (int i = 1; i < argc; ++i) {
+            const std::string arg(argv[i]);
+            if (arg == "--collision=naive") game.setCollisionMode(CollisionSystem::Mode::Naive);
+            else if (arg == "--collision=legacy") game.setCollisionMode(CollisionSystem::Mode::LegacyGrid);
+        }
         if (argc >= 2 && std::string(argv[1]) == "host")
         game.enableHost();
         else if (argc >= 3 && std::string(argv[1]) == "client")

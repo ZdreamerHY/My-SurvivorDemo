@@ -1,0 +1,3 @@
+mode,operations,trials,median_ms,mean_ms,new_entities_during_measurement
+create_destroy,51200,5,7.7852,7.85872,51200
+entity_pool,51200,5,4.8277,4.8373,0

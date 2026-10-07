@@ -19,7 +19,7 @@ void EnemyAISystem::update(entt::registry& registry,float dt)
     
 
     //获取敌人位置
-    auto enemyView=registry.view<EnemyTag,Transform,Velocity>();
+    auto enemyView=registry.view<EnemyTag,Transform,Velocity>(entt::exclude<Dormant>);
     sf::Vector2f enemyPos;
     for(auto [enemyEntity,enemyTag,enemyPosition,vel]:enemyView.each())
     {

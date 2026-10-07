@@ -14,6 +14,7 @@
 #include <systems/LevelUpSystem.hpp>
 #include <utils/SpatialGrid.hpp>
 #include <net/NetworkManager.hpp>
+#include <utils/EntityPool.hpp>
 
 enum GameState {playing,gameOver,levelUp};
 
@@ -34,7 +35,11 @@ private:
     sf::Vector2f m_worldSize={4000.0f,4000.0f};
 
     entt::registry registry;            //ECS世界的创建
+    EntityPool m_pool{registry};
     entt::entity playerEntity;          //玩家ID
+    sf::Clock m_fpsClock;
+    unsigned m_frameCount = 0;
+    void warmPools();
 
     EnemySpawnSystem    m_enemySpawn;    //敌人生成
     EnemyAISystem       m_enemyAI;      //敌人AI
@@ -75,6 +80,7 @@ public:
 
     /*初始化*/
     Game() ;
+    void setCollisionMode(CollisionSystem::Mode mode) { m_collision.setMode(mode); }
 
     /*游戏主循环 */
     void Run();
@@ -86,6 +92,7 @@ public:
     {   
         playerEntity=createPlayer(1);
         m_net.startServer(8888);
+        warmPools();
     }
     void enableClient(const char* ip,uint16_t port) 
     {   

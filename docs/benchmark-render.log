@@ -1,0 +1,32 @@
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2
+Build: Release, compiler: 10.3.0, pipeline: collision + offscreen render + glFinish, seed 20261007, 3 trials, 60 measured frames/trial, 10 warmups
+scene 0, trial 1, naive: hits=44
+scene 0, trial 1, legacy_grid: hits=44
+scene 0, trial 1, radius_grid: hits=44
+scene 0, trial 2, legacy_grid: hits=44
+scene 0, trial 2, radius_grid: hits=44
+scene 0, trial 2, naive: hits=44
+scene 0, trial 3, radius_grid: hits=44
+scene 0, trial 3, naive: hits=44
+scene 0, trial 3, legacy_grid: hits=44
+scene 1, trial 1, naive: hits=650
+scene 1, trial 1, legacy_grid: hits=650
+scene 1, trial 1, radius_grid: hits=650
+scene 1, trial 2, legacy_grid: hits=650
+scene 1, trial 2, radius_grid: hits=650
+scene 1, trial 2, naive: hits=650
+scene 1, trial 3, radius_grid: hits=650
+scene 1, trial 3, naive: hits=650
+scene 1, trial 3, legacy_grid: hits=650
+scene 2, trial 1, naive: hits=103699
+scene 2, trial 1, legacy_grid: hits=103699
+scene 2, trial 1, radius_grid: hits=103699
+scene 2, trial 2, legacy_grid: hits=103699
+scene 2, trial 2, radius_grid: hits=103699
+scene 2, trial 2, naive: hits=103699
+scene 2, trial 3, radius_grid: hits=103699
+scene 2, trial 3, naive: hits=103699
+scene 2, trial 3, legacy_grid: hits=103699
+Pool: create/destroy 7.7852 ms -> pooled 4.8277 ms (51200 lifecycles, 5 trials)
+Saved docs/benchmark-render.csv and docs/benchmark-render.csv.pool.csv
+Render resources released

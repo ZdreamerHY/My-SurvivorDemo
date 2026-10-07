@@ -1,0 +1,27 @@
+Internal ctest changing into directory: D:/SurvivorDemo/build/release
+UpdateCTestConfiguration  from :D:/SurvivorDemo/build/release/DartConfiguration.tcl
+Parse Config file:D:/SurvivorDemo/build/release/DartConfiguration.tcl
+UpdateCTestConfiguration  from :D:/SurvivorDemo/build/release/DartConfiguration.tcl
+Parse Config file:D:/SurvivorDemo/build/release/DartConfiguration.tcl
+Test project D:/SurvivorDemo/build/release
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: simulation_regressions
+
+1: Test command: D:\SurvivorDemo\build\release\bin\SurvivorTests.exe
+1: Test timeout computed to be: 1500
+1: PASS pool state reset and dormant isolation
+1: PASS prewarm, retention limits and restart
+1: PASS collision, XP, duplicate recycle and expiry
+1: PASS spawning, weapons, IDs and 50 reuse cycles
+1: PASS grid vs brute force: 302 queries, 801 enemies
+1/1 Test #1: simulation_regressions ...........   Passed    0.24 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.25 sec

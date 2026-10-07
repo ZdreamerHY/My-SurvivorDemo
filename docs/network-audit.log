@@ -1,0 +1,14 @@
+[net] host UDP socket bound on 28888
+host_start_last_error=0
+[net] client ready, sent join to 127.0.0.1:28888
+client_start_last_error=0
+[net] host learned client address
+join_observed=1
+client_connected_before_ack=1
+probe_send_bytes=22, last_error=0
+third_party_invalid_input_accepted=1
+first_poll_of_three_inputs_moveX=1
+small_snapshot_entities=10
+oversized_receive_retained_old_entities=10
+oversized_receive_winsock_error=10040
+oversized_send_winsock_error=10040
